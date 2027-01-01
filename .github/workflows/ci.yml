@@ -31,7 +31,7 @@ jobs:
             board: esp32-s3-devkitc-1
             variant: esp32s3
             flash_size: 8MB
-            extra_packages: schedules evcc charging-freshness find-car language_es
+            extra_packages: schedules evcc charging-freshness find-car car-present language_es
             ble_mac_address: '"00:00:00:00:00:00"' # find-car does not need it
     steps:
       - uses: actions/checkout@v7

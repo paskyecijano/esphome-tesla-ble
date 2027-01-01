@@ -1,0 +1,16 @@
+# Optional: a sensor that is on while the car is near the board: it is connected or its BLE signal has been seen in the last
+# car_present_timeout. It also works when the car is asleep and never wakes it.
+substitutions:
+  car_present_timeout: 5min
+
+tesla_ble_listener:
+  id: tesla_ble_listener_id
+  vin: $tesla_vin
+  ble_client_id: ble_tesla_id
+
+binary_sensor:
+  - platform: tesla_ble_listener
+    id: car_present
+    name: "Car present"
+    device_class: presence
+    timeout: $car_present_timeout
